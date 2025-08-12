@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+
+html {
+  scroll-behavior: smooth;
+}
+/* Add this to your App.css or index.css file */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom AMOLED dark mode styles */
+html.amoled {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html.amoled body {
+  background-color: #000000;
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Custom scrollbar for dark mode */
+html.dark::-webkit-scrollbar {
+  width: 8px;
+}
+
+html.dark::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+html.dark::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 4px;
+}
+
+html.dark::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* AMOLED scrollbar */
+html.amoled::-webkit-scrollbar {
+  width: 8px;
+}
+
+html.amoled::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+html.amoled::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+
+html.amoled::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
+
+/* Ensure text selection looks good in dark mode */
+html.dark ::selection {
+  background-color: #3b82f6;
+  color: white;
+}
+
+html.amoled ::selection {
+  background-color: #1e40af;
+  color: white;
+}
+
+/* Fix any white backgrounds that might appear */
+html.amoled * {
+  border-color: #262626;
+}
+
+/* Custom focus styles for accessibility */
+html.dark *:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+html.amoled *:focus {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
