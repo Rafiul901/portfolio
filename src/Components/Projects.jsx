@@ -1,57 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useTheme } from "../ThemeContext";
-import replateImg from '../assets/2.png';
-import factflowImg from '../assets/1.png';
-import flextaskImg from '../assets/3.png';
-import ProjectDetails from './ProjectDetails';
+import { projects } from '../data/projects';
 
 const Projects = () => {
   const { theme } = useTheme();
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [showDetails, setShowDetails] = useState(false);
-
-  const handleViewDetails = (project) => {
-    setSelectedProject(project);
-    setShowDetails(true);
-  };
-
-  const handleBackToProjects = () => {
-    setShowDetails(false);
-    setSelectedProject(null);
-  };
-
-  // If showing details, render the ProjectDetails component
-  if (showDetails && selectedProject) {
-    return (
-      <ProjectDetails 
-        project={selectedProject} 
-        onBack={handleBackToProjects} 
-      />
-    );
-  }
-
-  const projects = [
-      {
-    name: "RePlate",
-    description: "Food donation platform connecting restaurants with charities to reduce food waste.",
-    link: "https://replate11.netlify.app/",
-    image: replateImg,
-  },
-  {
-    name: "FactFlow",
-    description: "Real-time fact-checking platform that verifies news articles using AI verification.",
-    link: "https://fact-flow001.netlify.app/",
-    image: factflowImg,
-  },
-  {
-    name: "FlexTask",
-    description: "Collaborative task management app with drag-and-drop functionality and team features.",
-    link: "https://flex-task001.netlify.app/",
-    image: flextaskImg,
-  },
-  ];
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -189,7 +143,7 @@ const Projects = () => {
                   <img 
                     src={project.image} 
                     alt={project.name} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className={`absolute inset-0 ${
                     theme === 'light' 
@@ -208,28 +162,28 @@ const Projects = () => {
                   <p className={`mb-4 ${
                     theme === 'light' ? 'text-gray-600' : 'text-gray-300'
                   }`}>
-                    {project.description}
+                    {project.summary}
                   </p>
 
                   <div className="mt-auto pt-4 flex flex-col sm:flex-row gap-3">
                     <a
-                      href={project.link}
+                      href={project.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`px-4 py-2 rounded-lg font-medium text-center transition-all ${getButtonClass()}`}
                     >
                       Live Demo
                     </a>
-                    <button
-                      onClick={() => handleViewDetails(project)}
-                      className={`px-4 py-2 rounded-lg font-medium ${
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className={`px-4 py-2 rounded-lg font-medium text-center ${
                         theme === 'light'
                           ? 'text-blue-600 border border-blue-500/30 hover:bg-blue-500/10'
                           : 'text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/10'
                       } transition-all`}
                     >
                       View Details
-                    </button>
+                    </Link>
                   </div>
                 </div>
 

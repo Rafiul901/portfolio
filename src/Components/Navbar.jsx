@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Sun, Moon, Menu } from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import image from '../assets/download.png';
 
@@ -12,6 +13,7 @@ const Navbar = () => {
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
     { name: "Education", href: "#education" },
+    { name: "Experience", href: "#experience" },
     { name: "Projects", href: "#projects" },
     { name: "Contact", href: "#contact" },
   ];
@@ -42,26 +44,26 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo & Name */}
           <div className="flex items-center">
-            <a href="#home" className="flex items-center px-0 sm:px-4 hover:opacity-80 transition-opacity">
+            <Link to="/#home" className="flex items-center px-0 sm:px-4 hover:opacity-80 transition-opacity">
               <div className="w-10 h-10 rounded-full flex items-center justify-center overflow-hidden">
                 <img src={image} alt="Profile" className="w-full h-full object-cover" />
               </div>
               <span className={`hidden sm:inline text-lg font-bold ${currentStyle.text} ml-2`}>
-                Portfolio
+                Rafiul Hasan
               </span>
-            </a>
+            </Link>
           </div>
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-1">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={`/${link.href}`}
                 className={`px-3 py-2 rounded-lg text-sm font-medium ${currentStyle.secondaryText} ${currentStyle.hoverBg} hover:text-cyan-400 transition-colors`}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -77,10 +79,11 @@ const Navbar = () => {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`md:hidden p-2 rounded-lg ${currentStyle.secondaryText} ${currentStyle.hoverBg} hover:text-cyan-400 transition-colors`}
+              className={`lg:hidden p-2 rounded-lg ${currentStyle.secondaryText} ${currentStyle.hoverBg} hover:text-cyan-400 transition-colors`}
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
             >
-              <Menu className="w-5 h-5" />
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -88,17 +91,17 @@ const Navbar = () => {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className={`md:hidden absolute top-16 right-4 rounded-lg shadow-lg ${currentStyle.bg.replace('/95', '')} ${currentStyle.border} z-50 min-w-[200px]`}>
+        <div className={`lg:hidden absolute top-16 right-4 rounded-lg shadow-lg ${currentStyle.bg.replace('/95', '')} ${currentStyle.border} z-50 min-w-[200px]`}>
           <div className="py-2">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={`/${link.href}`}
                 className={`block px-4 py-2 text-sm font-medium ${currentStyle.secondaryText} ${currentStyle.hoverBg} hover:text-cyan-400 transition-colors`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

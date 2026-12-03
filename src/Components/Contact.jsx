@@ -188,15 +188,20 @@ const Contact = () => {
                   </h3>
 
                   {/* Contact Value */}
-                  <p className={`mb-4 ${
-                    theme === 'light' ? 'text-gray-600' : 'text-gray-300'
-                  }`}>
+                  <a
+                    href={contact.href}
+                    target={contact.type === "WhatsApp" ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    className={`relative z-10 mb-4 break-all underline-offset-4 hover:underline after:absolute after:-inset-2 ${
+                      theme === 'light' ? 'text-gray-600' : 'text-gray-300'
+                    }`}
+                  >
                     {contact.value}
-                  </p>
+                  </a>
 
                   {/* Animated border */}
                   <motion.div
-                    className={`absolute inset-0 rounded-2xl border-2 ${
+                    className={`pointer-events-none absolute inset-0 rounded-2xl border-2 ${
                       theme === 'light' ? 'border-blue-500/0' : 'border-cyan-500/0'
                     }`}
                     initial={false}
@@ -228,7 +233,7 @@ const Contact = () => {
             <p className={`text-lg ${
               theme === 'light' ? 'text-gray-600' : 'text-gray-300'
             }`}>
-              I'm always open to discussing new opportunities, creative projects, or potential collaborations. 
+              I'm open to discussing new opportunities, creative projects, or potential collaborations. 
               Feel free to reach out through any of the methods above!
             </p>
           </motion.div>

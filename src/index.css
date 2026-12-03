@@ -1,0 +1,6 @@
+
+
+/* keep section headings clear of the sticky navbar */
+section[id], #home {
+  scroll-margin-top: 4rem;
+}

@@ -1,16 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTheme } from '../ThemeContext';
 import profilePhoto from '../assets/propic.jpg';
-import { FileText, Facebook, Github } from 'lucide-react';
+import { FileText } from 'lucide-react';
+import SocialLinks from './SocialLinks';
+import { profile } from '../data/profile';
 
 const PortfolioBanner = () => {
   const { theme } = useTheme();
 
-  const socialLinks = {
-    facebook: 'https://www.facebook.com/rafiul.dipu',
-    // linkedin: 'https://linkedin.com/in/yourprofile',
-    github: 'https://github.com/Rafiul901'
-  };
+  const [resumeNotice, setResumeNotice] = useState(false);
+  const resumeClass = `flex items-center gap-2 ${theme === 'light' ? 'bg-blue-600 hover:bg-blue-700' : 'bg-cyan-600 hover:bg-cyan-700'} text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 cursor-pointer`;
 
   return (
     <div id='home' className={`relative overflow-hidden ${theme === 'light' ? 'bg-white' : 'bg-black'} py-16 px-4 sm:px-6 lg:px-8`}>
@@ -19,40 +18,37 @@ const PortfolioBanner = () => {
           {/* Left side - Text content */}
           <div className="md:w-1/2 space-y-6">
             <h1 className={`text-4xl sm:text-5xl font-bold ${theme === 'light' ? 'text-gray-900' : 'text-gray-100'}`}>
-              Hi, I'm <span className={theme === 'light' ? 'text-blue-600' : 'text-cyan-400'}>Md. Rafiul Hasan</span>
+              Hi, I'm <span className={theme === 'light' ? 'text-blue-600' : 'text-cyan-400'}>{profile.name}</span>
             </h1>
             <h2 className={`text-2xl sm:text-3xl font-semibold ${theme === 'light' ? 'text-blue-500' : 'text-cyan-400'}`}>
-              MERN Stack Developer
+              {profile.title}
             </h2>
             <p className={`text-lg ${theme === 'light' ? 'text-gray-600' : 'text-gray-300'}`}>
-              Building modern web applications with MongoDB, Express, React, and Node.js.
-              Passionate about creating efficient, scalable, and user-friendly solutions.
+              Building full-stack web applications with Next.js, React, TypeScript, Node.js,
+              Express, PostgreSQL, Prisma and MongoDB. I also work as a freelance short-form video editor.
             </p>
             
             <div className="flex items-center gap-4 flex-wrap">
-              {/* Social icons */}
-              <div className="flex gap-3">
-                <a href={socialLinks.facebook} target="_blank" rel="noopener noreferrer"
-                  className={`p-2 rounded-full ${theme === 'light' ? 'bg-gray-100 hover:bg-gray-200' : 'bg-gray-800 hover:bg-gray-700'} transition-colors`}>
-                  <Facebook className="w-5 h-5" />
-                </a>
-                {/* <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer"
-                  className={`p-2 rounded-full ${theme === 'light' ? 'bg-gray-100 hover:bg-gray-200' : 'bg-gray-800 hover:bg-gray-700'} transition-colors`}>
-                  <Linkedin className="w-5 h-5" />
-                </a> */}
-                <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"
-                  className={`p-2 rounded-full ${theme === 'light' ? 'bg-gray-100 hover:bg-gray-200' : 'bg-gray-800 hover:bg-gray-700'} transition-colors`}>
-                  <Github className="w-5 h-5" />
-                </a>
-              </div>
-              
+              <SocialLinks className={`p-2 rounded-full ${theme === 'light' ? 'bg-gray-100 hover:bg-gray-200' : 'bg-gray-800 hover:bg-gray-700'} transition-colors`} />
+
               {/* Resume button */}
-              <a href="" target="" rel="noopener noreferrer"
-                className={`flex items-center gap-2 ${theme === 'light' ? 'bg-blue-600 hover:bg-blue-700' : 'bg-cyan-600 hover:bg-cyan-700'} text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105`}>
-                <FileText className="w-5 h-5" />
-                <span>Resume</span>
-              </a>
+              {profile.resumeUrl ? (
+                <a href={profile.resumeUrl} download="Md-Rafiul-Hasan-Resume.pdf" className={resumeClass}>
+                  <FileText className="w-5 h-5" />
+                  <span>Download Resume</span>
+                </a>
+              ) : (
+                <button type="button" onClick={() => setResumeNotice(true)} className={resumeClass}>
+                  <FileText className="w-5 h-5" />
+                  <span>Resume</span>
+                </button>
+              )}
             </div>
+            {resumeNotice && (
+              <p role="status" className={theme === 'light' ? 'text-gray-600' : 'text-gray-300'}>
+                My resume is being updated. Please check back soon.
+              </p>
+            )}
           </div>
 
           {/* Right side - Profile photo */}
@@ -67,7 +63,7 @@ const PortfolioBanner = () => {
                 <img 
                   src={profilePhoto} 
                   alt="Md. Rafiul Hasan" 
-                  className="w-full h-full object-cover " 
+                  className="w-full h-full object-cover object-top"
                   width={320} 
                   height={320}
                 />

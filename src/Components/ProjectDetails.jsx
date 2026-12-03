@@ -1,104 +1,18 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useTheme } from "../ThemeContext";
-import { ArrowLeft, ExternalLink, Github, Code, Database, Server, Shield, Lightbulb, Target } from "lucide-react";
+import { ArrowLeft, ExternalLink, Github, Code, Database, Shield, Lightbulb, Target } from "lucide-react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { projects } from "../data/projects";
 
-const ProjectDetails = ({ project, onBack }) => {
+const challengeIcons = [Shield, Database, Code];
+
+const ProjectDetails = () => {
   const { theme } = useTheme();
+  const { slug } = useParams();
+  const currentProject = projects.find((project) => project.slug === slug);
 
-  // Project data with detailed information
-  const projectData = {
-    "RePlate": {
-      name: "RePlate",
-      description: "A comprehensive food donation platform that bridges the gap between restaurants with excess food and charitable organizations in need. The platform features real-time inventory management, automated matching algorithms, and secure donation tracking to maximize food redistribution efficiency.",
-      image: project?.image,
-      liveLink: "https://replate11.netlify.app/",
-      githubClient: "https://github.com/Rafiul901/RePlate",
-      techStack: ["Tailwind CSS","JavaScript","MongoDB", "Express.js", "React.js", "Node.js", "Firebase Authentication","Stripe API"],
-      challenges: [
-        {
-          icon: <Shield className="w-5 h-5" />,
-          title: "Authentication & Authorization",
-          description: "Implemented secure JWT-based authentication with role-based access control for restaurants, charities, and administrators. Handled token refresh mechanisms and secure route protection."
-        },
-        {
-          icon: <Database className="w-5 h-5" />,
-          title: "Database Design",
-          description: "Designed complex MongoDB schemas with proper relationships between users, donations, and organizations. Optimized queries for real-time inventory updates and donation matching."
-        },
-        {
-          icon: <Code className="w-5 h-5" />,
-          title: "API Integration",
-          description: "Integrated multiple third-party APIs including payment processing, image storage, and location services. Handled API rate limits and error scenarios gracefully."
-        }
-      ],
-      improvements: [
-        "Implement machine learning for better donation-charity matching based on historical data",
-        "Add mobile application with push notifications for instant updates",
-        "Integrate with food safety regulations and expiration date tracking",
-        "Develop analytics dashboard for impact measurement and reporting",
-        "Add multi-language support for broader accessibility"
-      ]
-    },
-    "FactFlow": {
-      name: "FactFlow",
-      description: "FactFlow is an article-based platform where users can read a wide range of articles on various topics and also contribute by posting their own content. It encourages community engagement through content sharing and discussion, providing a seamless and interactive reading experience.",
-      image: project?.image,
-      liveLink: "https://fact-flow001.netlify.app/",
-      githubClient: "https://github.com/Rafiul901/FactFlow",
-      techStack: ["Tailwind CSS","JavaScript","MongoDB", "Express.js", "React.js", "Node.js", "Firebase Authentication"],
-      challenges: [
-        {
-          icon: <Shield className="w-5 h-5" />,
-          title: "User Authentication",
-          description: "Developed a secure authentication system with email and google. Implemented user roles for authors and readers to manage content access."
-        },
-        {
-          icon: <Database className="w-5 h-5" />,
-          title: "Dynamic Content Management",
-          description: "Handled real-time content updates and synchronization to ensure smooth user experience while posting and reading articles."
-        },
-        {
-          icon: <Code className="w-5 h-5" />,
-          title: "Responsive UI Design",
-          description: "Designed a responsive and readable interface across multiple devices to enhance usability and accessibility."
-        }
-      ],
-      improvements: [
-        "Add advanced content moderation tools to maintain quality and reliability.",
-        "Implement personalized article recommendations using machine learning.",
-        "Expand platform support to include multimedia content such as videos and podcasts."
-      ]
-    },
-    "FlexTask": {
-      name: "FlexTask",
-      description: "FlexTask is a platform that connects individuals needing small tasks done with freelancers looking for work opportunities. Users can post tasks, browse and bid on available jobs, and communicate to agree on terms based on skills, budget, and deadlines, making freelance collaboration simple and efficient.",
-      image: project?.image,
-      liveLink: "https://flex-task001.netlify.app/",
-      githubClient: "https://github.com/Rafiul901/flex-task",
-      techStack: ["Tailwind CSS","JavaScript","MongoDB", "Express.js", "React.js", "Node.js", "Firebase Authentication"],
-      challenges: [
-        {
-          icon: <Shield className="w-5 h-5" />,
-          title: "Authentication System",
-          description: "Implemented secure user authentication with Firebase, handling email/password login, social sign-ins."
-        },
-        {
-          icon: <Database className="w-5 h-5" />,
-          title: "Database Optimization",
-          description: "Designed scalable database schema for projects, tasks, and user relationships. Implemented efficient querying for real-time updates and team synchronization."
-        }
-      ],
-      improvements: [
-        "Implement time tracking and productivity analytics",
-        "Create mobile app for on-the-go task management",
-        "Implement advanced filters and recommendations for better task and freelancer discovery.",
-        "Introduce review and rating system to build trust and ensure quality work."
-      ]
-    }
-  };
-
-  const currentProject = projectData[project?.name] || projectData["RePlate"];
+  if (!currentProject) return <Navigate to="/" replace />;
 
   // Theme-based styles
   const getBackgroundClass = () => {
@@ -171,21 +85,17 @@ const ProjectDetails = ({ project, onBack }) => {
       <div className="relative z-10 py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Back Button */}
-          <motion.button
-            onClick={onBack}
-            className={`flex items-center gap-2 mb-8 px-4 py-2 rounded-lg ${
-              theme === 'light' 
-                ? 'text-blue-600 hover:bg-blue-50 border border-blue-200' 
+          <Link
+            to="/#projects"
+            className={`inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-lg ${
+              theme === 'light'
+                ? 'text-blue-600 hover:bg-blue-50 border border-blue-200'
                 : 'text-cyan-400 hover:bg-cyan-500/10 border border-cyan-500/30'
             } transition-all`}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Projects
-          </motion.button>
+          </Link>
 
           <motion.div
             variants={containerVariants}
@@ -194,7 +104,7 @@ const ProjectDetails = ({ project, onBack }) => {
             className="space-y-8"
           >
             {/* Project Header */}
-            <motion.div variants={itemVariants} className={`${getCardBackground()} rounded-2xl p-8 border`}>
+            <motion.div variants={itemVariants} className={`${getCardBackground()} rounded-2xl p-5 sm:p-8 border`}>
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
                   <h1 className={`text-4xl font-bold mb-4 ${getAccentColor()}`}>
@@ -213,8 +123,9 @@ const ProjectDetails = ({ project, onBack }) => {
                       <ExternalLink className="w-4 h-4" />
                       Live Demo
                     </a>
+                    {currentProject.github ? (
                     <a
-                      href={currentProject.githubClient}
+                      href={currentProject.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium ${
@@ -226,6 +137,12 @@ const ProjectDetails = ({ project, onBack }) => {
                       <Github className="w-4 h-4" />
                       GitHub Repository
                     </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-400/40 opacity-70">
+                        <Github className="w-4 h-4" />
+                        GitHub link coming soon
+                      </span>
+                    )}
                   </div>
                 </div>
                 {currentProject.image && (
@@ -233,7 +150,7 @@ const ProjectDetails = ({ project, onBack }) => {
                     <img 
                       src={currentProject.image} 
                       alt={currentProject.name} 
-                      className="w-full h-64 object-cover rounded-xl shadow-lg"
+                      className="w-full h-64 object-cover object-top rounded-xl shadow-lg"
                     />
                   </div>
                 )}
@@ -243,7 +160,7 @@ const ProjectDetails = ({ project, onBack }) => {
             {/* Technology Stack */}
             <motion.div variants={itemVariants} className={`${getCardBackground()} rounded-2xl p-6 border`}>
               <h2 className={`text-2xl font-bold mb-4 ${getAccentColor()}`}>
-                Technology Stack (MERN)
+                Technology Stack
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {currentProject.techStack.map((tech, index) => (
@@ -267,7 +184,9 @@ const ProjectDetails = ({ project, onBack }) => {
                 Challenges Faced
               </h2>
               <div className="space-y-4">
-                {currentProject.challenges.map((challenge, index) => (
+                {currentProject.challenges.map((challenge, index) => {
+                  const Icon = challengeIcons[index % challengeIcons.length];
+                  return (
                   <div
                     key={index}
                     className={`p-4 rounded-xl ${
@@ -278,7 +197,7 @@ const ProjectDetails = ({ project, onBack }) => {
                   >
                     <div className="flex items-start gap-3">
                       <div className={`p-2 rounded-lg ${getAccentColor()} bg-opacity-10`}>
-                        {challenge.icon}
+                        <Icon className="w-5 h-5" />
                       </div>
                       <div>
                         <h3 className={`font-semibold mb-2 ${getAccentColor()}`}>
@@ -290,7 +209,8 @@ const ProjectDetails = ({ project, onBack }) => {
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </motion.div>
 

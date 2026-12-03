@@ -6,18 +6,37 @@ import "devicon/devicon.min.css";
 const Skills = () => {
   const { theme } = useTheme();
 
-  const skills = [
-    { name: "HTML5", iconClass: "devicon-html5-plain colored" },
-    { name: "CSS3", iconClass: "devicon-css3-plain colored" },
-    { name: "Tailwind CSS", iconClass: "devicon-tailwindcss-plain colored" },
-    { name: "JavaScript", iconClass: "devicon-javascript-plain colored" },
-    { name: "React", iconClass: "devicon-react-original colored" },
-    { name: "Node.js", iconClass: "devicon-nodejs-plain colored" },
-    { name: "Express.js", iconClass: "devicon-express-original colored" },
-    { name: "MongoDB", iconClass: "devicon-mongodb-plain colored" },
-    { name: "GitHub", iconClass: "devicon-github-original colored" },
-    { name: "Firebase Auth", iconClass: "devicon-firebase-plain colored" },
-    { name: "Axios", iconClass: "" },
+  const skillGroups = [
+    {
+      title: "Frontend",
+      skills: [
+        { name: "HTML5", iconClass: "devicon-html5-plain colored" },
+        { name: "CSS3", iconClass: "devicon-css3-plain colored" },
+        { name: "JavaScript", iconClass: "devicon-javascript-plain colored" },
+        { name: "TypeScript", iconClass: "devicon-typescript-plain colored" },
+        { name: "React", iconClass: "devicon-react-original colored" },
+        { name: "Next.js", iconClass: "devicon-nextjs-plain" },
+        { name: "Tailwind CSS", iconClass: "devicon-tailwindcss-original colored" },
+      ],
+    },
+    {
+      title: "Backend & Database",
+      skills: [
+        { name: "Node.js", iconClass: "devicon-nodejs-plain colored" },
+        { name: "Express.js", iconClass: "devicon-express-original" },
+        { name: "PostgreSQL", iconClass: "devicon-postgresql-plain colored" },
+        { name: "Prisma", iconClass: "devicon-prisma-original" },
+        { name: "MongoDB", iconClass: "devicon-mongodb-plain colored" },
+      ],
+    },
+    {
+      title: "Tools",
+      skills: [
+        { name: "GitHub", iconClass: "devicon-github-original" },
+        { name: "Firebase Auth", iconClass: "devicon-firebase-plain colored" },
+        { name: "Axios", iconClass: "devicon-axios-plain colored" },
+      ],
+    },
   ];
 
   const containerVariants = {
@@ -179,13 +198,18 @@ const Skills = () => {
           My Skills
         </motion.h2>
 
+        {skillGroups.map((group) => (
+        <div key={group.title} className="mb-12">
+        <h3 className={`text-xl font-semibold text-center mb-6 ${theme === 'light' ? 'text-gray-800' : 'text-gray-200'}`}>
+          {group.title}
+        </h3>
         <motion.div
-          className="flex flex-wrap justify-center gap-8 max-w-6xl mx-auto"
+          className="flex flex-wrap justify-center gap-4 sm:gap-6 max-w-6xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
         >
-          {skills.map(({ name, iconClass }, index) => (
+          {group.skills.map(({ name, iconClass }) => (
             <motion.div
               key={name}
               className="group relative"
@@ -197,7 +221,7 @@ const Skills = () => {
               }}
               whileTap={{ scale: 0.95 }}
             >
-              <div className={`flex flex-col items-center w-32 sm:w-36 p-6 rounded-2xl ${getCardBackground()} transition-all duration-300 hover:shadow-lg`}>
+              <div className={`flex flex-col items-center w-28 sm:w-36 p-4 sm:p-6 rounded-2xl ${getCardBackground()} transition-all duration-300 hover:shadow-lg`}>
                 {/* Glow effect on hover */}
                 <div className={`absolute inset-0 rounded-2xl ${
                   theme === 'light' 
@@ -208,7 +232,7 @@ const Skills = () => {
                 <div className="relative z-10 flex flex-col items-center">
                   {iconClass ? (
                     <motion.i
-                      className={`${iconClass} text-6xl sm:text-7xl mb-4`}
+                      className={`${iconClass} text-5xl sm:text-6xl mb-4`}
                       whileHover={{ rotate: [0, -10, 10, 0] }}
                       transition={{ duration: 0.5 }}
                     />
@@ -244,6 +268,9 @@ const Skills = () => {
             </motion.div>
           ))}
         </motion.div>
+        </div>
+        ))}
+
 
         {/* Floating particles effect */}
         {Array.from({ length: 15 }).map((_, i) => (

@@ -1,33 +1,17 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useTheme } from "../ThemeContext";
-import { Facebook, Github } from "lucide-react";
+import { Link } from "react-router-dom";
+import SocialLinks from "./SocialLinks";
 
 const Footer = () => {
   const { theme } = useTheme();
 
-  const socialLinks = [
-    {
-      name: "GitHub",
-      href: "https://github.com/Rafiul901", // Replace with your actual GitHub
-      icon: (
-      <Github></Github>
-      )
-    },
-    {
-      name: "Facebook",
-      href: "https://www.facebook.com/rafiul.dipu", // Replace with your actual Facebook
-      icon: (
-   <Facebook></Facebook>
-      )
-    }
-  ];
-
   const quickLinks = [
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" }
+    { name: "About", href: "/#about" },
+    { name: "Skills", href: "/#skills" },
+    { name: "Projects", href: "/#projects" },
+    { name: "Contact", href: "/#contact" }
   ];
 
   // Theme-based styles
@@ -65,37 +49,24 @@ const Footer = () => {
           {/* Quick Links */}
           <div className="flex flex-wrap justify-center md:justify-start gap-6">
             {quickLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
                 className={`${getSecondaryTextClass()} transition-colors duration-300 ${getLinkHoverClass()}`}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </div>
 
           {/* Social Links */}
-          <div className="flex space-x-4">
-            {socialLinks.map((social) => (
-              <a
-                key={social.name}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${getSecondaryTextClass()} transition-colors duration-300 ${getSocialHoverClass()}`}
-                title={social.name}
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
+          <SocialLinks className={`${getSecondaryTextClass()} transition-colors duration-300 ${getSocialHoverClass()}`} />
         </div>
 
         {/* Copyright */}
         <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700 text-center">
           <p className={`${getSecondaryTextClass()} text-sm`}>
-            © 2025 Md. Rafiul Hasan. All rights reserved.
+            © {new Date().getFullYear()} Md. Rafiul Hasan. All rights reserved.
           </p>
         </div>
       </div>

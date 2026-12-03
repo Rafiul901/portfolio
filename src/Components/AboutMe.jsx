@@ -289,14 +289,21 @@ const AboutMe = () => {
                   >
                     Md. Rafiul Hasan
                   </motion.span>
-                  . I began my programming journey driven by problem-solving, building on my engineering background where tackling challenges was part of my daily routine. I enjoy working on projects that require creativity, logical thinking, and building efficient solutions—especially in web development.
+                  . I began my programming journey driven by problem-solving, building on my engineering background where tackling challenges was part of my daily routine. I started with web fundamentals and the MERN stack, and now also build with Next.js, TypeScript, PostgreSQL and Prisma.
                 </motion.p>
                 
                 <motion.p
                   className={`text-lg sm:text-xl leading-relaxed ${getContentTextColor()} mt-6`}
                   variants={fadeIn}
                 >
-                  Outside of coding, I'm an e-sports enthusiast who thrives in competitive environments and enjoys strategic gameplay. I'm observant, quick to spot patterns, and naturally inclined to find solutions—whether in a project or everyday life.
+                  I enjoy full-stack projects that solve real problems, such as role-based dashboards, rental and delivery platforms, and clean interfaces that feel easy to use.
+                </motion.p>
+
+                <motion.p
+                  className={`text-lg sm:text-xl leading-relaxed ${getContentTextColor()} mt-6`}
+                  variants={fadeIn}
+                >
+                  Outside of coding, I work as a freelance short-form video editor, shaping raw footage into short, engaging form. I'm observant, quick to spot patterns, and naturally inclined to find solutions, whether in a project or in everyday life.
                 </motion.p>
               </div>
 
